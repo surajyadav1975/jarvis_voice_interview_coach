@@ -1,13 +1,5 @@
 # Voice Interview Coach
 
-> A real-time voice assistant that conducts mock technical interviews for
-> software-engineering candidates. Speak your answer, get spoken feedback and
-> a follow-up question. Built end-to-end on open-weight models.
-
-**Submission for:** Problem B — Real-time voice assistant using open models.
-
----
-
 ## TL;DR for the evaluator
 
 ```bash
@@ -22,13 +14,11 @@ start.bat            # Windows
 # 5. click "Start session", then hold the big circular mic button while you speak
 ```
 
-For full GPU deployment on JarvisLabs see [`deploy/JARVISLABS.md`](deploy/JARVISLABS.md).
-
 ---
 
 ## Why this use case
 
-The assignment asks for a "real, grounded use case — customer support,
+The assignment asks for a "real, grounded use case customer support,
 appointment booking, internal helpdesk, FAQ answering, a study tutor, or any
 other grounded scenario."
 
@@ -36,9 +26,9 @@ I chose **mock technical interviews** because:
 
 1. **I personally needed it.** I am preparing for interviews (including this
    one). Practising out loud, with feedback, is far more effective than
-   practising in my head — but I do not always have a friend free.
+   practising in my head but I do not always have a friend free.
 2. **Narrow by design.** The coach only does interviews. Ask it for the
-   weather and it politely redirects. That makes "grounding" a built-in
+   weather and it politely redirects. That makes "grounding" a builtin
    property, not an afterthought.
 3. **The demo is intuitive.** Anyone evaluating it can say *"give me a DSA
    question"* and immediately get value. No setup, no fake data.
@@ -183,18 +173,7 @@ The first run will download:
 
 After that, startup is instant.
 
-### Option 2 — JarvisLabs (production, all open-source self-hosted)
-
-See [`deploy/JARVISLABS.md`](deploy/JARVISLABS.md) for the full guide. The
-short version:
-
-1. Spin up an A10 instance.
-2. `pip install vllm && python -m vllm.entrypoints.openai.api_server --model Qwen/Qwen2.5-7B-Instruct --port 8001`
-3. Set `LLM_BASE_URL=http://localhost:8001/v1` in `.env`.
-4. `./start.sh`
-5. Put Caddy in front for HTTPS so the browser allows mic access.
-
----
+```
 
 ## File map
 
@@ -207,14 +186,11 @@ voice-interview-coach/
 |   |-- tts.py             Edge TTS wrapper
 |   |-- prompts.py         System prompt + message-building helpers
 |   |-- requirements.txt
-|   `-- .env.example
 |-- frontend/
 |   `-- index.html         Single-file UI: push-to-talk, transcript, live latency
 |-- samples/
 |   |-- example_transcript.md
 |   `-- README.md
-|-- deploy/
-|   `-- JARVISLABS.md      Step-by-step GPU deployment
 |-- start.sh               Linux/Mac launcher
 |-- start.bat              Windows launcher
 `-- README.md              (you are here)
