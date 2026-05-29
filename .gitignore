@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+backend/.venv/
+backend/.env
+
+# Whisper / model caches
+.cache/
+models/
+*.bin
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+
+# Audio scratch
+*.wav
+*.webm
+*.mp3
+!samples/*.wav
+!samples/*.mp3
